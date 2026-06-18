@@ -31,3 +31,16 @@ CAM_HEIGHT = 720
 # ===================== UYARI FOTOGRAFI =====================
 SEND_PHOTO = True                 # olay anini Telegram'a foto olarak gonder
 SAVE_SNAPSHOT = True              # ayrica snapshots/ klasorune kaydet
+
+# ===================== CANLI YAYIN (tarayicidan izleme) =====================
+#  Tarayicidan canli izlemek icin: STREAM_ENABLE = True yap ve bir SIFRE belirle.
+#  Gerekli paket:  pip3 install flask
+#  Ayni ag (LAN) icindeyken:   http://<jetson-ip>:5000/
+#  Internetten (statik IP YOK) izlemek icin Tailscale/Cloudflare -> bkz. README.
+STREAM_ENABLE = True              # canli yayin acik mi
+STREAM_HOST = "0.0.0.0"           # tum ag arayuzlerinde dinle
+STREAM_PORT = 5000                # tarayici adresi: http://<ip>:5000/
+STREAM_USER = "izle"              # giris kullanici adi
+STREAM_PASS = "BURAYA_SIFRE"      # giris sifresi (BOS birakma!)
+STREAM_FPS = 12                   # yayin FPS siniri (Jetson'i yormamak icin)
+STREAM_JPEG_QUALITY = 70          # 1-100 (dusuk = daha az bant genisligi)

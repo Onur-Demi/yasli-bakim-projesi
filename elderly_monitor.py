@@ -17,6 +17,7 @@ import time
 import os
 import monitor_config as cfg
 import notify as tg
+import stream_server as stream
 
 MODEL_DIR = "/home/demirci/models"
 PROTO   = MODEL_DIR + "/MobileNetSSD_deploy.prototxt"
@@ -158,6 +159,11 @@ def main():
                 or not os.environ.get("DISPLAY"))
 
     mon = Monitor(cfg.CAM_HEIGHT)
+
+    # ---- canli yayin (tarayicidan izleme) ----
+    # Kamera zaten yukarida acildi; yayin sadece cizilmis kareyi gosterir.
+    stream.start(cfg)
+
     tg.send_message("Yasli bakim izleme sistemi BASLADI. (%dsn hareketsizlik esigi)"
                     % cfg.INACTIVITY_SECONDS)
     print("Izleme basladi." + ("" if headless else " Pencerede 'q' ile cikis."))
@@ -202,6 +208,9 @@ def main():
             bar += "  [coklu kisi - alarm durduruldu]"
         col = (0, 0, 255) if status in ("DUSME!", "HAREKETSIZ") else (0, 255, 0)
         cv2.putText(frame, bar, (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, col, 2)
+
+        # ---- cizilmis kareyi canli yayina gonder ----
+        stream.update_frame(frame)
 
         if headless:
             continue   # ekran yok: sadece izle, pencere acma
