@@ -1,0 +1,18 @@
+[Unit]
+Description=Yasli Bakim Izleme Sistemi (IMX219 + Telegram)
+After=network-online.target nvargus-daemon.service
+Wants=network-online.target
+Requires=nvargus-daemon.service
+
+[Service]
+Type=simple
+User=demirci
+SupplementaryGroups=video i2c gpio
+WorkingDirectory=/home/demirci
+Environment=MONITOR_HEADLESS=1
+ExecStart=/usr/bin/python3 /home/demirci/elderly_monitor.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

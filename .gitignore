@@ -1,0 +1,10 @@
+# Gizli bilgiler iceren gercek ayar dosyasi (TOKEN burada) - ASLA yuklenmez
+monitor_config.py
+
+# Calisma ciktilari
+snapshots/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
